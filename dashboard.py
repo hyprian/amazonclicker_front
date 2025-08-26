@@ -68,7 +68,7 @@ if page == "Run Bot":
                     st.success("Bot start command sent successfully!")
                     st.session_state.bot_is_running = True
                     time.sleep(1) # Give a moment for the status to update
-                    st.experimental_rerun()
+                    st.rerun()
         with col2:
             if st.button("🛑 Stop Bot", disabled=not st.session_state.bot_is_running, use_container_width=True):
                 response = api_request('POST', 'stop')
@@ -76,7 +76,7 @@ if page == "Run Bot":
                     st.info("Bot stop command sent.")
                     st.session_state.bot_is_running = False
                     time.sleep(1)
-                    st.experimental_rerun()
+                    st.rerun()
 
         st.markdown(f"**Bot Status:** {'🟢 Running' if st.session_state.bot_is_running else '🔴 Stopped'}")
 
